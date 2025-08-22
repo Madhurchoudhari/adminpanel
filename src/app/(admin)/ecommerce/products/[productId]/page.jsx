@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Card, CardBody, Col, Row } from 'react-bootstrap';
 import PageBreadcrumb from '@/components/layout/PageBreadcrumb';
 import { getProductById } from '@/helpers/data';
-import ProductDetailView from './components/ProductDetailView';
+import ProductDetailView from './components/UserDetailView';
 import ProductImages from './components/ProductImages';
 import PageMetaData from '@/components/PageTitle';
 const ProductDetail = () => {

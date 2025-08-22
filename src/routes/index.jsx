@@ -117,6 +117,7 @@ const NotFound2 = lazy(() => import('@/app/(other)/(error-pages)/error-404-2/pag
 
 // Auth Routes
 const AuthSignIn = lazy(() => import('@/app/(other)/auth/sign-in/page'));
+const Logout= lazy(() => import('@/app/(other)/auth/sign-in/logout'));
 const AuthSignIn2 = lazy(() => import('@/app/(other)/auth/sign-in-2/page'));
 const AuthSignUp = lazy(() => import('@/app/(other)/auth/sign-up/page'));
 const AuthSignUp2 = lazy(() => import('@/app/(other)/auth/sign-up-2/page'));
@@ -124,6 +125,7 @@ const ResetPassword = lazy(() => import('@/app/(other)/auth/reset-pass/page'));
 const ResetPassword2 = lazy(() => import('@/app/(other)/auth/reset-pass-2/page'));
 const LockScreen = lazy(() => import('@/app/(other)/auth/lock-screen/page'));
 const LockScreen2 = lazy(() => import('@/app/(other)/auth/lock-screen-2/page'));
+const ResetPassword1 = lazy(() => import('@/app/(other)/auth/reset-pass/components/ResetPassword'));
 const initialRoutes = [{
   path: '/',
   name: 'root',
@@ -507,7 +509,13 @@ export const authRoutes = [{
   path: '/auth/sign-in',
   name: 'Sign In',
   element: <AuthSignIn />
-}, {
+}, 
+{
+ path: '/auth/logout',
+ name: 'Logout',
+ element: <Logout />
+},
+{
   name: 'Sign In 2',
   path: '/auth/sign-in-2',
   element: <AuthSignIn2 />
@@ -523,7 +531,13 @@ export const authRoutes = [{
   name: 'Reset Password',
   path: '/auth/reset-pass',
   element: <ResetPassword />
-}, {
+},
+ {
+    path: "/auth/reset-password",
+    name: "Reset Password",
+    element: <ResetPassword1 />, // ✅ ye add kar
+  },
+   {
   name: 'Reset Password 2',
   path: '/auth/reset-pass-2',
   element: <ResetPassword2 />

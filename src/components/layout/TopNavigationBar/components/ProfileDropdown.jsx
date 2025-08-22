@@ -32,10 +32,10 @@ const ProfileDropdown = () => {
           <span className="align-middle">Lock screen</span>
         </DropdownItem>
         <DropdownDivider className="dropdown-divider my-1" />
-        <DropdownItem as={Link} className="text-danger" to="/auth/sign-in">
-          <IconifyIcon icon="bx:log-out" className="fs-18 align-middle me-1" />
-          <span className="align-middle">Logout</span>
-        </DropdownItem>
+        <DropdownItem as={Link} className="text-danger" to="/auth/logout">
+        <IconifyIcon icon="bx:log-out" className="fs-18 align-middle me-1" />
+        <span className="align-middle">Logout</span>
+      </DropdownItem>
       </DropdownMenu>
     </Dropdown>;
 };

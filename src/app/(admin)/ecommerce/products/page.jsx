@@ -4,20 +4,24 @@ import { Link } from 'react-router-dom';
 import PageBreadcrumb from '@/components/layout/PageBreadcrumb';
 import PageMetaData from '@/components/PageTitle';
 import IconifyIcon from '@/components/wrappers/IconifyIcon';
-import { getAllEcommerceProducts } from '@/helpers/data';
-import ProductsListTable from './components/ProductsListTable';
-const Products = () => {
-  const [productsList, setProductsList] = useState();
+import UsersListTable from './components/UsersListTable';
+import { getAllUsers } from './getAllUsers'; 
+
+const Users = () => {
+  const [usersList, setUsersList] = useState([]);
+
   useEffect(() => {
     const fetchData = async () => {
-      const data = await getAllEcommerceProducts();
-      setProductsList(data);
+      const users = await getAllUsers();
+      setUsersList(users);
     };
     fetchData();
   }, []);
-  return <>
-      <PageMetaData title="Products List" />
-      <PageBreadcrumb title="Products List" subName="Ecommerce" />
+
+  return (
+    <>
+      <PageMetaData title="Users List" />
+      <PageBreadcrumb title="Users List" subName="Admin" />
       <Row>
         <Col>
           <Card>
@@ -30,17 +34,21 @@ const Products = () => {
                   <input type="search" className="form-control" id="search" placeholder="Search ..." />
                 </div>
                 <div>
-                  <Link to="/ecommerce/products/create" className="btn btn-primary d-flex align-items-center">
+                  <Link to="/admin/users/create" className="btn btn-primary d-flex align-items-center">
                     <IconifyIcon icon="bx:plus" className="me-1" />
-                    Add Product
+                    Add User
                   </Link>
                 </div>
               </div>
             </CardBody>
-            <div>{productsList && <ProductsListTable products={productsList} />}</div>
+            <div>
+              {usersList && <UsersListTable users={usersList} />}
+            </div>
           </Card>
         </Col>
       </Row>
-    </>;
+    </>
+  );
 };
-export default Products;
+
+export default Users;
