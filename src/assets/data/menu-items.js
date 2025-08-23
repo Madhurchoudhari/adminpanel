@@ -38,13 +38,13 @@ export const MENU_ITEMS = [
     key: 'loan-products',
     icon: 'iconamoon:invoice-duotone',
     label: 'Loan Products',
-    url: '/apps/chat'
+    url: '/apps/loanproducts'
   },
   {
     key: 'credit-score',
     icon: 'iconamoon:invoice-duotone',
     label: 'Credit Score',
-    url: '/apps/chat'
+    url: '/apps/credit-score'
   },
   {
     key: 'kyc',
@@ -80,37 +80,17 @@ export const MENU_ITEMS = [
     key: 'notifications',
     icon: 'iconamoon:shopping-bag-duotone',
     label: 'Notifications',
-    url: '/apps/chat'
+    url: '/apps/notifications',
   },
 
   // my menu end
   {
-    key: 'users',
+    key: 'all-users',
     icon: 'iconamoon:shopping-bag-duotone',
     label: 'User Management',
-    children: [
-      {
-      key: 'all-users',
-      label: 'All Users',
-      url: '/ecommerce/products',
-      parentKey: 'users'
-    },
-    {
-      key: 'create-user',
-      label: 'Create User',
-      url: '/ecommerce/products',
-      parentKey: 'users'
-    },
-    {
-      key: 'user-detail',
-      label: 'User Detail',
-      url: '/ecommerce/products',
-      parentKey: 'users'
-    }, 
-  ]
+    url: '/ecommerce/products',
+    parentKey: 'users'
   },
-
-
   {
     key: 'ecommerce',
     icon: 'iconamoon:shopping-bag-duotone',

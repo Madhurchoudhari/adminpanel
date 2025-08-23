@@ -11,7 +11,7 @@ const KycApp = () => {
   const [processing, setProcessing] = useState(false);
   const [search, setSearch] = useState(""); // ✅ search state
 
-  const baseUrl = "https://admin-api.sjamicrofoundation.com/uploads/";
+  const baseUrl = "https://api.sjamicrofoundation.com/uploads/";
 
   // ✅ Verify handler
   const handleVerify = async (userId) => {

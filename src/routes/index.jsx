@@ -16,7 +16,10 @@ const EcommerceOrders = lazy(() => import('@/app/(admin)/ecommerce/orders/page')
 const EcommerceOrderDetails = lazy(() => import('@/app/(admin)/ecommerce/orders/[orderId]/page'));
 const EcommerceInventory = lazy(() => import('@/app/(admin)/ecommerce/inventory/page'));
 const Chat = lazy(() => import('@/app/(admin)/apps/chat/page'));
+const Loanproducts = lazy(() => import('@/app/(admin)/apps/loanproducts/page'));
 const Kyc=   lazy(() => import ('@/app/(admin)/apps/kyc/page'));
+const Creditscore=   lazy(() => import ('@/app/(admin)/apps/credit-score/page'));
+const Notifications=   lazy(() => import ('@/app/(admin)/apps/notifications/page'));
 const Email = lazy(() => import('@/app/(admin)/apps/email/page'));
 const Schedule = lazy(() => import('@/app/(admin)/calendar/schedule/page'));
 const Integration = lazy(() => import('@/app/(admin)/calendar/integration/page'));
@@ -189,6 +192,21 @@ const appsRoutes = [{
   name: 'Kyc',
   path: 'apps/kyc',
   element : <Kyc/>
+},
+{
+  name:'credit-score',
+  path:'/apps/credit-score',
+  element: <Creditscore/>
+},
+{
+  name: 'Loan Products',
+  path: '/apps/loanproducts',
+  element: <Loanproducts />
+},
+{
+  name:'notifications',
+  path:'/apps/notifications',
+  element: <Notifications />
 },
  {
   name: 'Email',
