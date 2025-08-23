@@ -50,7 +50,7 @@ export const MENU_ITEMS = [
     key: 'kyc',
     icon: 'iconamoon:invoice-duotone',
     label: 'KYC',
-    url: '/apps/chat'
+    url: '/apps/kyc'
   },
   {
     key: 'loan-application',

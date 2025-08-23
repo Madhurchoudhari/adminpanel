@@ -16,6 +16,7 @@ const EcommerceOrders = lazy(() => import('@/app/(admin)/ecommerce/orders/page')
 const EcommerceOrderDetails = lazy(() => import('@/app/(admin)/ecommerce/orders/[orderId]/page'));
 const EcommerceInventory = lazy(() => import('@/app/(admin)/ecommerce/inventory/page'));
 const Chat = lazy(() => import('@/app/(admin)/apps/chat/page'));
+const Kyc=   lazy(() => import ('@/app/(admin)/apps/kyc/page'));
 const Email = lazy(() => import('@/app/(admin)/apps/email/page'));
 const Schedule = lazy(() => import('@/app/(admin)/calendar/schedule/page'));
 const Integration = lazy(() => import('@/app/(admin)/calendar/integration/page'));
@@ -184,7 +185,12 @@ const appsRoutes = [{
   name: 'Chat',
   path: '/apps/chat',
   element: <Chat />
-}, {
+},{
+  name: 'Kyc',
+  path: 'apps/kyc',
+  element : <Kyc/>
+},
+ {
   name: 'Email',
   path: '/apps/email',
   element: <Email />
