@@ -1,0 +1,26 @@
+/* Common logo size */
+.app-logo {
+  height: 40px;   /* 👈 यहां height बदल */
+  width: auto;    /* 👈 auto रख ताकि proportion सही रहे */
+  display: block;
+}
+
+/* अगर dark और light को अलग size देना है */
+.logo-dark .app-logo {
+  height: 80px;
+ padding-top: 15px;
+ padding-bottom: 15px;
+ margin-left: 25px;}
+
+.logo-light {
+  display: flex;
+  justify-content: center;  /* Horizontal Center */
+  align-items: center;      /* Vertical Center */
+}
+
+.logo-light .app-logo {
+  height: 80px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  margin: 0; /* margin-left हटाना होगा */
+}

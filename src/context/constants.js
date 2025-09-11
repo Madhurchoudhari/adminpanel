@@ -1,7 +1,7 @@
 export const currency = 'Rs';
 export const currentYear = new Date().getFullYear();
 export const developedByLink = '';
-export const developedBy = 'Santosh Asole';
+export const developedBy = 'SJA Micro Foundation';
 export const contactUs = 'sa@gmail.com';
 export const buyLink = '';
 export const basePath = '';

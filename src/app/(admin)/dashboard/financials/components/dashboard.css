@@ -1,0 +1,145 @@
+/* General Grid Layout */
+.dashboard-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.dashboard-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.dashboard-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Card Styles */
+.dashboard-card {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Different color variants */
+.bg-blue {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+.bg-green {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+.bg-red {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+.bg-yellow {
+  background: linear-gradient(135deg, #eab308, #facc15);
+}
+.bg-indigo {
+  background: linear-gradient(135deg, #4338ca, #6366f1);
+}
+.bg-purple {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+}
+.bg-orange {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+}
+.bg-cyan {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+}
+.bg-lime {
+  background: linear-gradient(135deg, #65a30d, #84cc16);
+}
+.bg-gray {
+  background: linear-gradient(135deg, #4b5563, #6b7280);
+}
+.bg-emerald {
+  background: linear-gradient(135deg, #047857, #10b981);
+}
+
+/* Card text */
+.dashboard-card h3 {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  font-weight: 500;
+  
+  margin: 0;
+}
+
+.dashboard-card p {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+
+.section-container {
+  margin-top: 2rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #d6c420; /* Gray-800 */
+  margin-bottom: 1rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.card-grid.five-cols {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.card-grid.four-cols {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.dashboard-card {
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  color: rgb(255, 255, 255);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #4f46e5, #312e81); /* default indigo */
+  transition: all 0.3s ease;
+  transform: translateY(0) scale(1);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.card-label {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  color: white;
+}
+
+.card-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+/* 🎨 Color Themes */
+.indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.green { background: linear-gradient(135deg, #22c55e, #15803d); }
+.yellow { background: linear-gradient(135deg, #facc15, #ca8a04); }
+.red { background: linear-gradient(135deg, #ef4444, #991b1b); }
+.purple { background: linear-gradient(135deg, #a855f7, #6b21a8); }
+.blue { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
+.emerald { background: linear-gradient(135deg, #10b981, #065f46); }
+.orange { background: linear-gradient(135deg, #fb923c, #9a3412); }
+.cyan { background: linear-gradient(135deg, #06b6d4, #155e75); }
+.lime { background: linear-gradient(135deg, #84cc16, #3f6212); }
+.gray { background: linear-gradient(135deg, #9ca3af, #374151); }

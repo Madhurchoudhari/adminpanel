@@ -1,4 +1,3 @@
-// src/context/useNotificationContext.jsx
 import { createContext, useContext, useState } from "react";
 
 const NotificationContext = createContext();
@@ -6,17 +5,27 @@ const NotificationContext = createContext();
 export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
 
+  const showNotification = ({ message, variant = "info" }) => {
+    setNotifications((prev) => [...prev, { message, variant }]);
+  };
+
+  const clearNotifications = () => {
+    setNotifications([]);
+  };
+
   return (
-    <NotificationContext.Provider value={{ notifications, setNotifications }}>
+    <NotificationContext.Provider
+      value={{ notifications, setNotifications, showNotification, clearNotifications }}
+    >
       {children}
     </NotificationContext.Provider>
   );
 };
 
-export const useNotifications = () => {
+export const useNotificationContext = () => {
   const context = useContext(NotificationContext);
   if (!context) {
-    throw new Error("useNotifications must be used within a NotificationProvider");
+    throw new Error("useNotificationContext must be used within a NotificationProvider");
   }
   return context;
 };

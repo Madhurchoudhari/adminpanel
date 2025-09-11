@@ -16,6 +16,10 @@ const handleDelete = async (id, refreshUsers) => {
 
 const columns = (refreshUsers, onEdit) => [
   {
+    header: "ID",
+    accessorKey: "id",
+  },
+  {
     header: "Full Name",
     accessorKey: "full_name",
   },
@@ -44,13 +48,7 @@ const columns = (refreshUsers, onEdit) => [
         >
           <IconifyIcon icon="bx:edit" className="fs-18" />
         </button>
-        <button
-          type="button"
-          className="btn btn-sm btn-soft-danger"
-          onClick={() => handleDelete(user.id, refreshUsers)}
-        >
-          <IconifyIcon icon="bx:trash" className="fs-18" />
-        </button>
+       
       </>
     ),
   },

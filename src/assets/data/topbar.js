@@ -7,7 +7,7 @@ import slackImg from '@/assets/images/brands/slack.svg';
 import smImg3 from '@/assets/images/small/img-3.jpg';
 import smImg4 from '@/assets/images/small/img-4.jpg';
 import smImg6 from '@/assets/images/small/img-6.jpg';
-import avatar1 from '@/assets/images/users/avatar-1.jpg';
+import avatar1 from '@/assets/images/users/avatar-1.png';
 import avatar3 from '@/assets/images/users/avatar-3.jpg';
 import avatar5 from '@/assets/images/users/avatar-5.jpg';
 import avatar6 from '@/assets/images/users/avatar-6.jpg';

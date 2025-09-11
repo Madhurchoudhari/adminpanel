@@ -4,10 +4,10 @@ import { Navigate } from 'react-router-dom';
 // Dashboard Routes
 const Analytics = lazy(() => import('@/app/(admin)/dashboard/analytics/page'));
 const Finance = lazy(() => import('@/app/(admin)/dashboard/finance/page'));
+const Financials = lazy(() => import('@/app/(admin)/dashboard/financials/page'));
 const Sales = lazy(() => import('@/app/(admin)/dashboard/sales/page'));
 
 // Apps Routes
-const EcommerceProducts = lazy(() => import('@/app/(admin)/ecommerce/products/page'));
 const EcommerceProductDetails = lazy(() => import('@/app/(admin)/ecommerce/products/[productId]/page'));
 const EcommerceProductCreate = lazy(() => import('@/app/(admin)/ecommerce/products/create/page'));
 const EcommerceCustomers = lazy(() => import('@/app/(admin)/ecommerce/customers/page'));
@@ -16,10 +16,17 @@ const EcommerceOrders = lazy(() => import('@/app/(admin)/ecommerce/orders/page')
 const EcommerceOrderDetails = lazy(() => import('@/app/(admin)/ecommerce/orders/[orderId]/page'));
 const EcommerceInventory = lazy(() => import('@/app/(admin)/ecommerce/inventory/page'));
 const Chat = lazy(() => import('@/app/(admin)/apps/chat/page'));
+const Usermanagement = lazy(() => import('@/app/(admin)/apps/usermanagement/page'));
 const Loanproducts = lazy(() => import('@/app/(admin)/apps/loanproducts/page'));
+const Loanapplication = lazy(() => import('@/app/(admin)/apps/loanapplication/page'));
 const Kyc=   lazy(() => import ('@/app/(admin)/apps/kyc/page'));
-const Creditscore=   lazy(() => import ('@/app/(admin)/apps/credit-score/page'));
+const Creditscore= lazy(() => import ('@/app/(admin)/apps/credit-score/page'));
+const VerifyDocument = lazy(()=>import('@/app/(admin)/apps/verifydoc/page'));
 const Notifications=   lazy(() => import ('@/app/(admin)/apps/notifications/page'));
+const Sliderimages = lazy(()=> import ('@/app/(admin)/apps/slider-images/page'));
+const Supportticket=   lazy(() => import ('@/app/(admin)/apps/supporttickets/page'));
+const LoanDisbursement=   lazy(() => import ('@/app/(admin)/apps/loandisbursement/page'));
+const Userdocuments=   lazy(() => import ('@/app/(admin)/apps/userdocuments/page'));
 const Email = lazy(() => import('@/app/(admin)/apps/email/page'));
 const Schedule = lazy(() => import('@/app/(admin)/calendar/schedule/page'));
 const Integration = lazy(() => import('@/app/(admin)/calendar/integration/page'));
@@ -133,7 +140,7 @@ const ResetPassword1 = lazy(() => import('@/app/(other)/auth/reset-pass/componen
 const initialRoutes = [{
   path: '/',
   name: 'root',
-  element: <Navigate to="/dashboard/analytics" />
+  element: <Navigate to="/dashboard/financials" />
 }, {
   path: '*',
   name: 'not-found',
@@ -147,16 +154,16 @@ const generalRoutes = [{
   path: '/dashboard/finance',
   name: 'Finance',
   element: <Finance />
-}, {
+},
+  {path:'/dashboard/financials',
+  name:'Financials', 
+  element:<Financials />}
+, {
   path: '/dashboard/sales',
   name: 'Sales',
   element: <Sales />
 }];
-const appsRoutes = [{
-  name: 'Products',
-  path: '/ecommerce/products',
-  element: <EcommerceProducts />
-}, {
+const appsRoutes = [ {
   name: 'Product Details',
   path: '/ecommerce/products/:productId',
   element: <EcommerceProductDetails />
@@ -188,7 +195,18 @@ const appsRoutes = [{
   name: 'Chat',
   path: '/apps/chat',
   element: <Chat />
-},{
+},
+{
+ name:'Verify Documents',
+ path: '/apps/verifyDoc',
+ element:<VerifyDocument/>
+},
+{
+  name: 'User Management',
+  path: '/apps/usermanagement',
+  element: <Usermanagement />
+},
+{
   name: 'Kyc',
   path: 'apps/kyc',
   element : <Kyc/>
@@ -204,9 +222,34 @@ const appsRoutes = [{
   element: <Loanproducts />
 },
 {
+  name: 'Loan Application',
+  path: '/apps/loanApplication',
+  element: <Loanapplication />
+},
+{
   name:'notifications',
   path:'/apps/notifications',
   element: <Notifications />
+},
+{
+  name:'slider Images',
+  path : '/apps/sliderimages',
+  element: <Sliderimages/>
+},
+{
+  name: 'Support Tickets',
+  path: '/apps/supporttickets',
+  element: <Supportticket />
+},
+{
+  name: 'Loan Disbursement',  
+  path: '/apps/loandisbursement',
+  element: <LoanDisbursement />
+},
+{
+  name: 'User Documents',
+  path: '/apps/userdocuments',
+  element: <Userdocuments />
 },
  {
   name: 'Email',

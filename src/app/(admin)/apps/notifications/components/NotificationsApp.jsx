@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNotificationContext } from "@/context/useNotificationContext";
+
 import {
   getAllNotifications,
   getNotificationById,
@@ -6,7 +8,6 @@ import {
   deleteNotification,
   createNotification,
 } from "@/helpers/notificationApi";
-import { useNotifications } from "@/context/useNotificationContext";
 import {
   Card,
   Button,
@@ -18,7 +19,7 @@ import {
 } from "react-bootstrap";
 
 const NotificationsApp = () => {
-  const { notifications, setNotifications } = useNotifications();
+  const { notifications, setNotifications } = useNotificationContext();
   const [loading, setLoading] = useState(false);
   const [searchId, setSearchId] = useState("");
   const [showModal, setShowModal] = useState(false);

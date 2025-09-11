@@ -6,7 +6,7 @@ import { LayoutProvider } from '@/context/useLayoutContext';
 import { NotificationProvider } from '@/context/useNotificationContext';
 import { HelmetProvider } from 'react-helmet-async';
 const handleChangeTitle = () => {
-  if (document.visibilityState == 'hidden') document.title = 'Please come back 🥺';else document.title = DEFAULT_PAGE_TITLE;
+  if (document.visibilityState == 'hidden') document.title = 'SJA admin dashboard';else document.title = DEFAULT_PAGE_TITLE;
 };
 const AppProvidersWrapper = ({
   children

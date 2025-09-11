@@ -1,4 +1,14 @@
-import { Table, Spinner, Alert, Image, Button, Modal, Form, InputGroup, FormControl } from "react-bootstrap";
+import {
+  Table,
+  Spinner,
+  Alert,
+  Image,
+  Button,
+  Modal,
+  Form,
+  InputGroup,
+  FormControl,
+} from "react-bootstrap";
 import { useState } from "react";
 import useKycData from "../UseKycData";
 import { verifyKyc, rejectKyc } from "@/helpers/kycApi";
@@ -9,7 +19,10 @@ const KycApp = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [remark, setRemark] = useState("");
   const [processing, setProcessing] = useState(false);
-  const [search, setSearch] = useState(""); // ✅ search state
+  const [search, setSearch] = useState("");
+
+  // ✅ new state for document preview
+  const [previewImg, setPreviewImg] = useState(null);
 
   const baseUrl = "https://api.sjamicrofoundation.com/uploads/";
 
@@ -51,6 +64,11 @@ const KycApp = () => {
     } finally {
       setProcessing(false);
     }
+  };
+
+  // ✅ Preview image handler
+  const handlePreview = (img) => {
+    setPreviewImg(img);
   };
 
   if (loading) return <Spinner animation="border" />;
@@ -125,7 +143,16 @@ const KycApp = () => {
                 {/* Aadhaar Front */}
                 <td>
                   {aadhaarDoc.front ? (
-                    <Image src={`${baseUrl}${aadhaarDoc.front}`} alt="Aadhaar Front" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${aadhaarDoc.front}`}
+                      alt="Aadhaar Front"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${aadhaarDoc.front}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -134,7 +161,16 @@ const KycApp = () => {
                 {/* Aadhaar Back */}
                 <td>
                   {aadhaarDoc.back ? (
-                    <Image src={`${baseUrl}${aadhaarDoc.back}`} alt="Aadhaar Back" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${aadhaarDoc.back}`}
+                      alt="Aadhaar Back"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${aadhaarDoc.back}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -143,7 +179,16 @@ const KycApp = () => {
                 {/* PAN */}
                 <td>
                   {kyc.pan_doc ? (
-                    <Image src={`${baseUrl}${kyc.pan_doc}`} alt="PAN" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${kyc.pan_doc}`}
+                      alt="PAN"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${kyc.pan_doc}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -152,7 +197,16 @@ const KycApp = () => {
                 {/* Selfie */}
                 <td>
                   {kyc.selfie_doc ? (
-                    <Image src={`${baseUrl}${kyc.selfie_doc}`} alt="Selfie" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${kyc.selfie_doc}`}
+                      alt="Selfie"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${kyc.selfie_doc}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -161,7 +215,14 @@ const KycApp = () => {
                 {/* Voter ID */}
                 <td>
                   {kyc.voter_id ? (
-                    <Image src={`${baseUrl}${kyc.voter_id}`} alt="Voter ID" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${kyc.voter_id}`}
+                      alt="Voter ID"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() => handlePreview(`${baseUrl}${kyc.voter_id}`)}
+                    />
                   ) : (
                     "null"
                   )}
@@ -170,7 +231,16 @@ const KycApp = () => {
                 {/* Driving License */}
                 <td>
                   {kyc.driving_license ? (
-                    <Image src={`${baseUrl}${kyc.driving_license}`} alt="Driving License" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${kyc.driving_license}`}
+                      alt="Driving License"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${kyc.driving_license}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -179,7 +249,16 @@ const KycApp = () => {
                 {/* Bank Statement */}
                 <td>
                   {kyc.bank_statement ? (
-                    <Image src={`${baseUrl}${kyc.bank_statement}`} alt="Bank Statement" thumbnail width={80} />
+                    <Image
+                      src={`${baseUrl}${kyc.bank_statement}`}
+                      alt="Bank Statement"
+                      thumbnail
+                      width={80}
+                      style={{ cursor: "pointer" }}
+                      onClick={() =>
+                        handlePreview(`${baseUrl}${kyc.bank_statement}`)
+                      }
+                    />
                   ) : (
                     "null"
                   )}
@@ -216,6 +295,28 @@ const KycApp = () => {
           })}
         </tbody>
       </Table>
+
+      {/* ✅ Image Preview Modal */}
+      <Modal
+        show={!!previewImg}
+        onHide={() => setPreviewImg(null)}
+        size="lg"
+        centered
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Document Preview</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="text-center">
+          {previewImg && (
+            <Image
+              src={previewImg}
+              alt="Preview"
+              fluid
+              style={{ maxHeight: "80vh", objectFit: "contain" }}
+            />
+          )}
+        </Modal.Body>
+      </Modal>
 
       {/* ✅ Reject Modal */}
       <Modal show={showModal} onHide={() => setShowModal(false)}>

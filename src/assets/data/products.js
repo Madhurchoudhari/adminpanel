@@ -5,7 +5,7 @@ import product4 from '@/assets/images/products/product-4.png';
 import product5 from '@/assets/images/products/product-5.png';
 import product6 from '@/assets/images/products/product-6.png';
 import product12 from '@/assets/images/products/product-1(2).png';
-import avatar1 from '@/assets/images/users/avatar-1.jpg';
+import avatar1 from '@/assets/images/users/avatar-1.png';
 import avatar2 from '@/assets/images/users/avatar-2.jpg';
 import avatar3 from '@/assets/images/users/avatar-3.jpg';
 import avatar4 from '@/assets/images/users/avatar-4.jpg';

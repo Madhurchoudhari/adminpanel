@@ -14,7 +14,6 @@ const TopNavigationBar = () => {
         <div className="navbar-header">
           <div className="d-flex align-items-center gap-2">
             <LeftSideBarToggle />
-
             <SearchBox />
           </div>
           <div className="d-flex align-items-center gap-1">
@@ -22,9 +21,7 @@ const TopNavigationBar = () => {
             <ThemeModeToggle />
 
             {/* Apps Dropdown */}
-            <Suspense>
-              <AppsDropdown />
-            </Suspense>
+        
 
             {/* Notification Dropdown */}
             <Suspense>
@@ -35,8 +32,7 @@ const TopNavigationBar = () => {
             <ThemeCustomizerToggle />
 
             {/* Toggle for Activity Stream */}
-            <ActivityStreamToggle />
-
+      
             {/* Admin Profile Dropdown */}
             <ProfileDropdown />
           </div>

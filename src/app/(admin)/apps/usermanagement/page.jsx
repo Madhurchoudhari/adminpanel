@@ -3,9 +3,9 @@ import { Card, CardBody, Col, Row } from "react-bootstrap";
 import PageBreadcrumb from "@/components/layout/PageBreadcrumb";
 import PageMetaData from "@/components/PageTitle";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
-import UsersListTable from "./components/UsersListTable";
+import UsersListTable from "../usermanagement/components/UsersListTable";
 import { getAllUsers, createUser, updateUser } from "@/helpers/userApi";
-import UserDialog from "./components/UserDialog";
+import UserDialog from "../usermanagement/components/UserDialog";
 
 const Users = () => {
   const [usersList, setUsersList] = useState([]);
